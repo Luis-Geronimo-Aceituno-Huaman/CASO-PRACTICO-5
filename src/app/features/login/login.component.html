@@ -1,0 +1,96 @@
+<div class="login-page">
+  <aside class="login-left">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="22" width="34" height="22" rx="3" fill="#FFFFFF"/>
+          <path d="M40 28h12l8 8v8H40V28z" fill="#FFFFFF" opacity=".85"/>
+          <circle cx="18" cy="48" r="6" fill="#1B2F6E" stroke="#FFFFFF" stroke-width="3"/>
+          <circle cx="48" cy="48" r="6" fill="#1B2F6E" stroke="#FFFFFF" stroke-width="3"/>
+        </svg>
+      </div>
+      <h1 class="brand-name">FastDelivery <span>Solutions</span></h1>
+      <p class="brand-tagline">Gestiona tus entregas en tiempo real</p>
+    </div>
+
+    <svg class="bg-illustration" viewBox="0 0 400 200" fill="none" aria-hidden="true">
+      <path d="M0 150 Q100 100 200 150 T400 150" stroke="rgba(255,255,255,0.18)" stroke-width="2" fill="none"/>
+      <path d="M0 170 Q100 120 200 170 T400 170" stroke="rgba(255,255,255,0.12)" stroke-width="2" fill="none"/>
+      <circle cx="80" cy="60" r="2" fill="rgba(255,255,255,0.4)"/>
+      <circle cx="320" cy="40" r="2" fill="rgba(255,255,255,0.4)"/>
+      <circle cx="200" cy="80" r="1.5" fill="rgba(255,255,255,0.3)"/>
+    </svg>
+  </aside>
+
+  <main class="login-right">
+    <form class="login-form" (ngSubmit)="submit()" novalidate>
+      <h2 class="login-title">Inicia sesión</h2>
+      <p class="login-sub">Accede al panel administrativo</p>
+
+      <div class="field">
+        <label for="username">Usuario</label>
+        <input
+          id="username"
+          type="text"
+          class="input"
+          [class.is-invalid]="errorMsg()"
+          placeholder="usuario.admin"
+          [(ngModel)]="username"
+          name="username"
+          autocomplete="username"
+          [disabled]="loading()"
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Contraseña</label>
+        <div class="password-wrapper">
+          <input
+            id="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            class="input"
+            [class.is-invalid]="errorMsg()"
+            placeholder="••••••••"
+            [(ngModel)]="password"
+            name="password"
+            autocomplete="current-password"
+            [disabled]="loading()"
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="togglePassword()"
+            [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+          >
+            @if (showPassword()) {
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+                <line x1="3" y1="3" x2="21" y2="21"/>
+              </svg>
+            } @else {
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            }
+          </button>
+        </div>
+      </div>
+
+      @if (errorMsg()) {
+        <p class="login-error">{{ errorMsg() }}</p>
+      }
+
+      <button type="submit" class="btn btn-primary btn-full" [disabled]="loading()">
+        @if (loading()) {
+          <span class="spinner"></span>
+        } @else {
+          Ingresar al Panel
+        }
+      </button>
+
+      <p class="login-footer">© 2026 FastDelivery Solutions. Acceso restringido a personal autorizado.</p>
+    </form>
+  </main>
+</div>
